@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-100402-2477-KalmykovKarpHypergeometricNegativeZeros",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathbf a=(a_1,\\ldots,a_p)\\in\\mathbb R^p$ and $\\mathbf b=(b_1,\\ldots,b_q)\\in\\mathbb R^q$. With $(x)_n=\\prod_{r=0}^{n-1}(x+r)$ and empty products equal to one, define\n\n$$\n{}_pF_q(\\mathbf a;\\mathbf b;z)\n=\\sum_{n=0}^{\\infty}\n  \\frac{\\prod_{i=1}^{p}(a_i)_n}{n!\\,\\prod_{j=1}^{q}(b_j)_n}\\,z^n .\n$$\n\nUnder the stated assumptions, must every zero $z\\in\\mathbb C$ of this function lie on the strictly negative real axis?",
+          "title": "Kalmykov–Karp Conjecture 3 on negative real zeros of generalized hypergeometric functions",
+          "value": "The conjecture asks whether a simple comparison of upper and lower parameters suffices to locate the zeros of an entire hypergeometric function. Sokal’s counterexample tests this condition even with one upper parameter and two lower parameters."
+        },
+        "zh": {
+          "statement": "设 $\\mathbf a=(a_1,\\ldots,a_p)\\in\\mathbb R^p$、$\\mathbf b=(b_1,\\ldots,b_q)\\in\\mathbb R^q$。令 $(x)_n=\\prod_{r=0}^{n-1}(x+r)$，空积取一，并定义\n\n$$\n{}_pF_q(\\mathbf a;\\mathbf b;z)\n=\\sum_{n=0}^{\\infty}\n  \\frac{\\prod_{i=1}^{p}(a_i)_n}{n!\\,\\prod_{j=1}^{q}(b_j)_n}\\,z^n .\n$$\n\n在给定条件下，该函数的每个零点 $z\\in\\mathbb C$ 是否都在严格负实轴上？",
+          "title": "Kalmykov–Karp 关于广义超几何函数负实零点的猜想 3",
+          "value": "这个猜想检验逐项比较上、下参数能否控制广义超几何整函数的零点位置。Sokal 的反例表明，即使只有一个上参数和两个下参数，这个条件也不够。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. I. Kalmykov",
+          "D. B. Karp"
+        ],
+        "locator": "Kalmykov–Karp, arXiv:1611.06724v1, §3, Conjecture 3 (p. 8, #S3.p16.1). The defining series is §1, equation (1).",
+        "path": "README.md",
+        "prior_credit": "Alan D. Sokal (2022), arXiv:2204.01045v1, Theorem 5 and Appendix A. Sokal’s Conjecture 4 restates Kalmykov–Karp Conjecture 3 using aₖ ≥ bₖ and membership in LP⁺. Theorem 5 rules out uniform reality of the zeros when the paired differences cannot be made nonnegative integers by reindexing. Sokal’s family in Appendix A gives ₁F₂(3/2; 1, 53; z) on taking b₂ = 53, with paired difference 1/2 > 0. In this positive-parameter case the function has order 1/2 and no nonnegative real zeros, so the failure of LP⁺ gives a nonreal zero.",
+        "revision": "af491d8ff7239fa7064072bf375aa66fd69eb63e",
+        "sha256": "130431ecc24a7ce60b2d337ee3cd13e3e226d403b5e5c93662abba192b44b1fb"
+      },
+      "state": "preparing",
+      "target_digest": "7d519f89e97e51a5c1ae0d51f89282cf4ed54ef1d25928097ee95fcd8d2ee821"
+    }
+  }
 }
