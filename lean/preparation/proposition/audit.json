@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The term n = 0 is 1, the empty upper product at p = 0 is 1, and at z = 0 the value is 1.",
+      "clause": "pochhammer-series",
+      "conclusion": "The definition evaluates the unregularized pFq series of equation (1).",
+      "definitions": "ascPochhammer evaluated at an entry gives its rising factorial. The product in the denominator includes n factorial, and each term is multiplied by the complex power z^n.",
+      "dependencies": "Mathlib's rising-factorial polynomial, finite products and complex infinite sum implement the series. Summability under the stated hypotheses identifies tsum with the ordinary sum.",
+      "hypotheses": "All lower entries are positive, so every denominator is nonzero. The upper entries are positive by the strict paired comparison.",
+      "nonvacuity": "At nonzero z the absolute term ratio tends to zero because the numerator has degree p and the denominator degree q + 1. At z = 0 the sum terminates at the constant term.",
+      "quantifiers": "The sum ranges over all natural n and the parameter products range over all p upper entries and q lower entries.",
+      "scope_and_credit": "Kalmykov and Karp, arXiv:1611.06724v1, section 1, equation (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p = 0 is included with a vacuous paired comparison, q = 0 is excluded by p < q, and equality in any of the paired entries is excluded.",
+      "clause": "parameter-domain",
+      "conclusion": "The hypothesis domain agrees with the frozen conjecture.",
+      "definitions": "Fin p and Fin q encode the entries in order. Fin.castLE preserves the index value when mapping the upper index to the corresponding lower index.",
+      "dependencies": "Real order and Fin.castLE express the parameter comparison. Complex coercions are used for series evaluation.",
+      "hypotheses": "The target requires p < q, positive b and strict a_k > b_k throughout the first p positions.",
+      "nonvacuity": "p = 1 with a = (3/2) and q = 2 with b = (1, 53) meets every strict hypothesis.",
+      "quantifiers": "All ordered real parameter vectors of lengths p and q are included, with the hypothesis for every lower entry and the comparison for every upper entry.",
+      "scope_and_credit": "The strict inequalities come from Kalmykov and Karp, Conjecture 3. Sokal's later Conjecture 4 uses weak inequalities, and the Appendix A counterexample applies to the strict domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict sign excludes zero. The series has value one there.",
+      "clause": "negative-real-zeros",
+      "conclusion": "Each zero has vanishing imaginary part and strictly negative real part.",
+      "definitions": "The hypothesis evaluates the same hypergeometric function at z. Its complex coordinates identify locations on the real axis.",
+      "dependencies": "The complex sum supplies the function value and Complex.im and Complex.re express the asserted zero location.",
+      "hypotheses": "Only admissible parameter vectors and points where the series is zero enter the conclusion.",
+      "nonvacuity": "With p = 0, q = 1 and b_1 = 1/2 the sum is cosh(2 sqrt(z)), read through its entire even power series, and has a zero at z = −π²/16.",
+      "quantifiers": "Every complex number z that is a zero of the series is covered.",
+      "scope_and_credit": "This is the full zero-location assertion in Conjecture 3 by S. I. Kalmykov and D. B. Karp, 2016. Alan D. Sokal supplied a written disproof in 2022, Theorem 5 and Appendix A.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "20b3a2449ecdab609c45e88a59ca5277e409d8f5c3b0757063a49172ea79c924",
+  "repository": "lean4human/L4H-20261208-100402-2477-KalmykovKarpHypergeometricNegativeZeros",
+  "reviewer_operation": "site-review-qYRqEVQNECjADcKq_91BVFZYWjXOwGM10wBxAKoqjC8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript, both publication translations and the frozen Lean target preserve all hypotheses and the complete universal zero-location assertion of arXiv:1611.06724v1, Conjecture 3. Equation (1) gives the same ordinary Pochhammer series, which is summable for every complex argument under p < q and positive b. The paper's title page identifies S. I. Kalmykov and D. B. Karp and dates v1 to 21 November 2016. The conjecture is attributed to them and the later written disproof to Alan D. Sokal. Sokal's Theorem 5(a),(c) rules out uniform reality with a_1 = 3/2 and b_1 = 1 as b_2 varies over positive reals. Appendix A gives an explicit instance at b_2 = 53. This instance satisfies the original strict comparison. Its normalized logarithmic derivative has shifted Hankel determinant −5/4059612463104, contradicting the Stieltjes moment criterion of Proposition 6 if all the zeros were negative real. The series is an entire function of order 1/2, so all negative real zeros would imply LP+ by Hadamard factorization as stated in Sokal's footnotes.",
+  "source_digest": "130431ecc24a7ce60b2d337ee3cd13e3e226d403b5e5c93662abba192b44b1fb",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这个猜想检验逐项比较上、下参数能否控制广义超几何整函数的零点位置。Sokal 的反例表明，即使只有一个上参数和两个下参数，这个条件也不够。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty numerator at p = 0 has product one. The constraint p < q implies q ≥ 1. The function has value one at z = 0.",
+        "correspondence": {
+          "conclusion": "All complex zeros of pFq(a; b; z) are real and strictly negative.",
+          "correspondence": "The ordered Fin vectors preserve parameter positions, the complex sum uses the same coefficients and converges on the whole complex plane, and the zero implication encodes both realness and the strict sign.",
+          "definitions": "Section 1, equation (1), defines the ordinary pFq series by the Pochhammer coefficient and z^n.",
+          "hypotheses": "p and q are natural numbers with p < q, b_j > 0 for every lower parameter, and a_k > b_k for each of the first p pairs.",
+          "reviewer": "site-review-qYRqEVQNECjADcKq_91BVFZYWjXOwGM10wBxAKoqjC8",
+          "scope": "The target covers the whole of Conjecture 3. Conjectures 1 and 2 ask about shifted Turánian signs or log-concavity, and the unnumbered section 3 question seeks a general Laguerre–Pólya parameter characterization.",
+          "source_statement": "Kalmykov–Karp, arXiv:1611.06724v1, section 3, page 8, Conjecture 3."
+        },
+        "dependencies": "Positive b_j keeps all rising factorial denominators nonzero. The absolute ratio test gives convergence under p < q, and Mathlib's complex tsum gives the same value.",
+        "domains": "Parameter counts are natural numbers, parameter entries are real under the ordered hypotheses, and the series argument and its zeros range over ℂ.",
+        "evidence": {
+          "audit_sha256": "fd7731e08e4ea577545ef1a548d89c215b942030469278b8582f3a5cd83582d4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "20b3a2449ecdab609c45e88a59ca5277e409d8f5c3b0757063a49172ea79c924"
+        },
+        "nonvacuity": "Admissible strict pairs exist. In particular 1F2(3/2; 1, 53; z) is within the conjecture's scope and has nonreal zeros by Sokal's Appendix A.",
+        "preparer": "site-publication-af491d8ff7239fa7064072bf375aa66fd69eb63e",
+        "reviewer": "site-review-qYRqEVQNECjADcKq_91BVFZYWjXOwGM10wBxAKoqjC8",
+        "source_sha256": "130431ecc24a7ce60b2d337ee3cd13e3e226d403b5e5c93662abba192b44b1fb",
+        "target_digest": "7d519f89e97e51a5c1ae0d51f89282cf4ed54ef1d25928097ee95fcd8d2ee821"
+      },
       "source": {
         "authors": [
           "S. I. Kalmykov",
@@ -35,7 +59,7 @@
         "revision": "af491d8ff7239fa7064072bf375aa66fd69eb63e",
         "sha256": "130431ecc24a7ce60b2d337ee3cd13e3e226d403b5e5c93662abba192b44b1fb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d519f89e97e51a5c1ae0d51f89282cf4ed54ef1d25928097ee95fcd8d2ee821"
     }
   }

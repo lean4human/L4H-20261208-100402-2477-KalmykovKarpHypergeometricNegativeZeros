@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\frac{\\prod_{i=1}^{p}(a_i)_n}{n!\\,\\prod_{j=1}^{q}(b_j)_n}\\,z^n",
+      "id": "pochhammer-series",
+      "lean_fragment": "∑' n : ℕ,\n    ((∏ i, (ascPochhammer ℂ n).eval (a i : ℂ)) /\n      ((∏ j, (ascPochhammer ℂ n).eval (b j : ℂ)) * (n.factorial : ℂ))) * z ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take $p,q$ to be nonnegative integers with $p<q$. Require $b_j>0$ for every $1\\le j\\le q$ and $a_k>b_k$ for every $1\\le k\\le p$.",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ (p q : ℕ) (hpq : p < q) (a : Fin p → ℝ) (b : Fin q → ℝ),\n    (∀ j, 0 < b j) →\n    (∀ i, b (Fin.castLE hpq.le i) < a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under the stated assumptions, must every zero $z\\in\\mathbb C$ of this function lie on the strictly negative real axis?",
+      "id": "negative-real-zeros",
+      "lean_fragment": "∀ z : ℂ, kalmykovKarpHypergeometric a b z = 0 → z.im = 0 ∧ z.re < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-af491d8ff7239fa7064072bf375aa66fd69eb63e",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 3 predicts that strictly increasing the paired upper parameters above the corresponding positive lower parameters suffices to place every zero on the negative real axis when p < q.",
+      "credit": "S. I. Kalmykov and D. B. Karp posed Conjecture 3 in arXiv:1611.06724v1 (2016). Alan D. Sokal disproved it in arXiv:2204.01045v1 (2022), Theorem 5 and Appendix A.",
+      "motivation": "Kalmykov and Karp used extended Laguerre inequalities to study real zeros of generalized hypergeometric functions.",
+      "statement": "Let $\\mathbf a=(a_1,\\ldots,a_p)\\in\\mathbb R^p$ and $\\mathbf b=(b_1,\\ldots,b_q)\\in\\mathbb R^q$. With $(x)_n=\\prod_{r=0}^{n-1}(x+r)$ and empty products equal to one, define\n\n$$\n{}_pF_q(\\mathbf a;\\mathbf b;z)\n=\\sum_{n=0}^{\\infty}\n  \\frac{\\prod_{i=1}^{p}(a_i)_n}{n!\\,\\prod_{j=1}^{q}(b_j)_n}\\,z^n .\n$$\n\nUnder the stated assumptions, must every zero $z\\in\\mathbb C$ of this function lie on the strictly negative real axis?",
+      "title": "Kalmykov–Karp Conjecture 3 on negative real zeros of generalized hypergeometric functions"
+    },
+    "zh": {
+      "contribution": "猜想 3 断言，当上参数个数少于下参数、所有下参数为正且每个上参数严格大于对应的下参数时，每个复零点都落在负实轴上。",
+      "credit": "S. I. Kalmykov 与 D. B. Karp 在 arXiv:1611.06724v1（2016）提出猜想 3。Alan D. Sokal 在 arXiv:2204.01045v1（2022）的定理 5 和附录 A 中给出书面否证。",
+      "motivation": "Kalmykov 与 Karp 用扩展 Laguerre 不等式研究广义超几何函数零点的实性。",
+      "statement": "设 $\\mathbf a=(a_1,\\ldots,a_p)\\in\\mathbb R^p$、$\\mathbf b=(b_1,\\ldots,b_q)\\in\\mathbb R^q$。令 $(x)_n=\\prod_{r=0}^{n-1}(x+r)$，空积取一，并定义\n\n$$\n{}_pF_q(\\mathbf a;\\mathbf b;z)\n=\\sum_{n=0}^{\\infty}\n  \\frac{\\prod_{i=1}^{p}(a_i)_n}{n!\\,\\prod_{j=1}^{q}(b_j)_n}\\,z^n .\n$$\n\n在给定条件下，该函数的每个零点 $z\\in\\mathbb C$ 是否都在严格负实轴上？",
+      "title": "Kalmykov–Karp 关于广义超几何函数负实零点的猜想 3"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-100402-2477-KalmykovKarpHypergeometricNegativeZeros",
+  "review_scope": {
+    "boundary_cases": "The empty numerator at p = 0 has product one. The constraint p < q implies q ≥ 1. The function has value one at z = 0.",
+    "correspondence": {
+      "conclusion": "All complex zeros of pFq(a; b; z) are real and strictly negative.",
+      "correspondence": "The ordered Fin vectors preserve parameter positions, the complex sum uses the same coefficients and converges on the whole complex plane, and the zero implication encodes both realness and the strict sign.",
+      "definitions": "Section 1, equation (1), defines the ordinary pFq series by the Pochhammer coefficient and z^n.",
+      "hypotheses": "p and q are natural numbers with p < q, b_j > 0 for every lower parameter, and a_k > b_k for each of the first p pairs.",
+      "reviewer": "site-review-qYRqEVQNECjADcKq_91BVFZYWjXOwGM10wBxAKoqjC8",
+      "scope": "The target covers the whole of Conjecture 3. Conjectures 1 and 2 ask about shifted Turánian signs or log-concavity, and the unnumbered section 3 question seeks a general Laguerre–Pólya parameter characterization.",
+      "source_statement": "Kalmykov–Karp, arXiv:1611.06724v1, section 3, page 8, Conjecture 3."
+    },
+    "dependencies": "Positive b_j keeps all rising factorial denominators nonzero. The absolute ratio test gives convergence under p < q, and Mathlib's complex tsum gives the same value.",
+    "domains": "Parameter counts are natural numbers, parameter entries are real under the ordered hypotheses, and the series argument and its zeros range over ℂ.",
+    "nonvacuity": "Admissible strict pairs exist. In particular 1F2(3/2; 1, 53; z) is within the conjecture's scope and has nonreal zeros by Sokal's Appendix A.",
+    "preparer": "site-publication-af491d8ff7239fa7064072bf375aa66fd69eb63e",
+    "reviewer": "site-review-qYRqEVQNECjADcKq_91BVFZYWjXOwGM10wBxAKoqjC8",
+    "source_sha256": "130431ecc24a7ce60b2d337ee3cd13e3e226d403b5e5c93662abba192b44b1fb",
+    "target_digest": "7d519f89e97e51a5c1ae0d51f89282cf4ed54ef1d25928097ee95fcd8d2ee821"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Kalmykov",
+      "D. B. Karp"
+    ],
+    "locator": "Kalmykov–Karp, arXiv:1611.06724v1, §3, Conjecture 3 (p. 8, #S3.p16.1). The defining series is §1, equation (1).",
+    "path": "README.md",
+    "prior_credit": "Alan D. Sokal (2022), arXiv:2204.01045v1, Theorem 5 and Appendix A. Sokal’s Conjecture 4 restates Kalmykov–Karp Conjecture 3 using aₖ ≥ bₖ and membership in LP⁺. Theorem 5 rules out uniform reality of the zeros when the paired differences cannot be made nonnegative integers by reindexing. Sokal’s family in Appendix A gives ₁F₂(3/2; 1, 53; z) on taking b₂ = 53, with paired difference 1/2 > 0. In this positive-parameter case the function has order 1/2 and no nonnegative real zeros, so the failure of LP⁺ gives a nonreal zero.",
+    "revision": "af491d8ff7239fa7064072bf375aa66fd69eb63e",
+    "sha256": "130431ecc24a7ce60b2d337ee3cd13e3e226d403b5e5c93662abba192b44b1fb"
+  },
+  "source_digest": "130431ecc24a7ce60b2d337ee3cd13e3e226d403b5e5c93662abba192b44b1fb",
+  "sources": {
+    "README.md": {
+      "sha256": "130431ecc24a7ce60b2d337ee3cd13e3e226d403b5e5c93662abba192b44b1fb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.RingTheory.Polynomial.Pochhammer\nimport Mathlib.Topology.Algebra.InfiniteSum.Basic\n\nopen scoped BigOperators\n\n/-- The generalized hypergeometric series in equation (1), with real parameters. -/\nnoncomputable def kalmykovKarpHypergeometric {p q : ℕ}\n    (a : Fin p → ℝ) (b : Fin q → ℝ) (z : ℂ) : ℂ :=\n  ∑' n : ℕ,\n    ((∏ i, (ascPochhammer ℂ n).eval (a i : ℂ)) /\n      ((∏ j, (ascPochhammer ℂ n).eval (b j : ℂ)) * (n.factorial : ℂ))) * z ^ n\n\n/-- Kalmykov–Karp Conjecture 3. `Fin.castLE` picks the first `p` denominator entries. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p q : ℕ) (hpq : p < q) (a : Fin p → ℝ) (b : Fin q → ℝ),\n    (∀ j, 0 < b j) →\n    (∀ i, b (Fin.castLE hpq.le i) < a i) →\n    ∀ z : ℂ, kalmykovKarpHypergeometric a b z = 0 → z.im = 0 ∧ z.re < 0\n",
+    "state": "preparing",
+    "target_digest": "7d519f89e97e51a5c1ae0d51f89282cf4ed54ef1d25928097ee95fcd8d2ee821"
+  },
+  "target_id": "proposition"
+}
